@@ -11,20 +11,20 @@
    ===================================================== */
 
 const PEMBUKA =
-  "Ada sesuatu yang ingin aku tunjukkan kepada Mama. " +
-  "Tapi sebelum itu, Mama harus menjawab beberapa pertanyaan penting dulu ya!";
+  "Nah kadoku buat Mama" +
+  "Tapi Mama harus jawab beberapa pertanyaan dulu";
 
 // Muncul hanya kalau dibuka tanggal 23–31 Desember. Kosongkan ("") kalau tidak mau.
 const CANDAAN_TELAT =
-  "Iya Ma, Hari Ibunya udah lewat. Telat dikit nda papa ya, yang penting sayangnya nda telat wkwk";
+  "Maap telat wkwk";
 
 // Kalau Mama tidak sabar dan menyentuh kotak hadiah
 const OMELAN_KADO = [
-  "Eits, belum boleh dibuka Ma!",
-  "Sabar Maa, bentar lagi kok",
-  "Aduh Ma, geli wkwk",
-  "Dibilangin belum boleh, ngeyel ih",
-  "Isinya bukan uang loh Ma, jangan ngarep",
+  "Eits, bukan ini kadonya",
+  "Sabar Maa, bukan ini",
+  "Lain Ma wkwk",
+  "Dibilangin lain kok",
+  "Isinya bukan uang Ma, jangan ngarep",
   "Iya iya, Mama menang. Pencet tombol di bawah tuh"
 ];
 
@@ -33,54 +33,54 @@ const PERTANYAAN = [
   {
     soal: "Jadi, Mama mau apa nih?",
     pilihan: [
-      ["Tidur", "Nah ini cocok, gratis soalnya. Maaf Ma, anakmu belum punya uang wkwk"],
-      ["Nonton drakor", "Gas Ma! Tapi nontonnya di rumah aja ya, jangan minta ke Korea. Maaf Ma, anakmu belum punya uang wkwk"],
-      ["Air putih", "Alhamdulillah, mintanya yang murah. Maaf Ma, anakmu belum punya uang wkwk"]
+      ["Tidur", "Kalo ini aku juga mau wkwk"],
+      ["Nonton drakor", "Nonton aja ma sebebas mama wkwk"],
+      ["Air putih", "Siap laksanakan"]
     ]
   },
   {
     soal: "Siapa yang paling asik di rumah?",
     pilihan: [
-      ["Syamsul ⭐ (paling asik, no debat)", "Tuh kan! Aku nda nyuruh loh ya, Mama sendiri yang pencet wkwk"],
-      ["Caca", "Hah, Caca? Asik dari mananya, Ma? Coba dipikir lagi deh"],
-      ["Leman", "Leman sih lumayan. Tapi masih asikan aku dikit. Dikit aja kok, 98 banding 2"],
-      ["Shazfa", "Yah, Mama. Padahal udah kukasih bintang loh di namaku"]
+      ["Syamsul ⭐", "Aku memang bintangnya disini"],
+      ["Caca", "Dokter yang 90% raut mukanya marah marah ini ma?"],
+      ["Leman", "Ini mah orang cuek"],
+      ["Shazfa", "Beneran Shazfa kah ma"]
     ]
   },
   {
     soal: "Film apa yang Mama suka?",
     pilihan: [
-      ["Drakor", "Bilangnya satu episode aja. Eh tau-tau subuh, matanya bengkak wkwk"],
-      ["Jodha Akbar", "Udah hafal ceritanya, tetep aja ditonton, tetep aja baper. Heran"],
-      ["Terserah, yang penting Netflix/Disney+", "Boleh Ma, tapi akunnya masih numpang punya orang. Ssstt, jangan bilang-bilang"]
+      ["Drakor", "Mama akhir akhir ini memang lagi suka drakor sih"],
+      ["Jodha Akbar", "Ini mah dulu wkwk, sampe beli kaset"],
+      ["Terserah, yang penting Netflix/Disney+", "Aku lagi nda ada akun sih ma wkwk, coba minta kakak"]
     ]
   },
   {
     soal: "Kalau Mama pusing, itu artinya…",
     pilihan: [
-      ["Nda punya uang", "Lah sama, Ma. Nurun ke aku ternyata wkwk"],
-      ["Sakit gigi", "Waduh. Yang ini jangan diajak bercanda dulu, bahaya"],
-      ["Habis marah-marah", "Yang dimarahin satu, yang pura-pura tidur serumah wkwk"]
+      ["Nda punya uang", "Haduhhh pusingnyooo"],
+      ["Sakit gigi", "Mau dibelikan obat kah ma"],
+      ["Habis marah-marah", "Maaf Ma..."]
     ]
   },
   {
     soal: "Siapa orang paling hebat di dunia?",
     pilihan: [
-      ["Mama", "Ya iyalah! Yang ini serius, nda pake curang"],
-      ["Mama dong", "Betul! Ngurus kita berempat aja kuat, apalagi yang lain"],
-      ["Mama lah, siapa lagi", "Nah gitu dong, pede dikit wkwk"],
-      ["Syamsul", "Aduh jadi malu. Bentar Ma, bagianku habis ini kok"]
+      ["Mama", "Singkat, Padat, Jelas"],
+      ["Nursiah", "Supermom"],
+      ["Siah", "IloveYouMom"],
+      ["Syamsul", "Bener sih. Tapi disini MAMA BINTANGNYA"]
     ]
   }
 ];
 
 // Layar "yakin?" makin lama makin panik. {nama} diganti nama yang dipilih Mama.
 const KONFIRMASI = [
-  ["Mama yakin? 🤨", "Sepertinya Mama salah pencet. Coba pikirkan sekali lagi!"],
-  ["Lah, {nama} lagi? 😳", "Serius Ma? Yang bikinin website ini siapa coba?"],
-  ["Ma, pake kacamatanya dulu 👓", "Tombolku udah segede gitu loh, masa masih nda keliatan"],
-  ["Ma… kok gitu sih 😭", "Aku begadang bikin ini loh, Ma. Terus Mama milihnya {nama}?"],
-  ["Oke Ma, terakhir nih 🚨", "Kalau masih {nama} juga, tombolnya kuambil. Nda bercanda ini"]
+  ["Mama yakin? 🤨", "Coba pilih yang betul"],
+  ["Lah, {nama} lagi? 😳", "Masih salah Ma"],
+  ["Ma, pake kacamatanya dulu 👓", "Namaku udah segede gitu loh, masa masih nda keliatan"],
+  ["Ma… kok gitu sih 😭", "Masa masih pilih {nama}?"],
+  ["Oke Ma, terakhir nih 🚨", "Kalau masih {nama}, aku mejjo"]
 ];
 
 // Setelah Mama tekan "Yakin dong!"
@@ -113,7 +113,7 @@ const KILAS_BERITA = [
 ];
 
 const UCAPAN_MENANG = {
-  langsung: "Sekali pencet langsung aku! Emang Mama paling ngerti deh 😎",
+  langsung: "Berarti aku anak kesayangan wkwk",
   berjuang: "Akhirnya! Harus dibujuk {n} kali dulu, Ma, Ma…",
   dipaksa: "Menang telak! Ya iyalah, pilihannya tinggal aku wkwk"
 };
@@ -130,13 +130,13 @@ const FOTO = {
 const SURAT = [
   "Untuk Mama tersayang,",
   "Selamat Hari Ibu, Ma. ❤️",
-  "Terima kasih sudah menjadi rumah untuk kami pulang, tempat kami bercerita, dan orang yang selalu berusaha memberikan yang terbaik untuk keluarga.",
-  "Maaf kalau kami berempat kadang membuat Mama pusing, ramai, atau harus mengulang nasihat yang sama berkali-kali.",
-  "Kami mungkin belum selalu bisa menunjukkan rasa sayang dengan sempurna, tetapi kami sangat bersyukur punya Mama.",
+  "Terima kasih sudah menjadi mama yang sangat hebat.",
+  "Maaf kalau kami berempat (khususnya aku) sering buat Mama pusing, ngomel, atau harus mengulang nasihat yang sama terus.",
+  "aku mungkin belum selalu bisa menunjukkan rasa sayang dengan sempurna, tetapi aku sangat bersyukur punya Mama.",
   "Semoga Mama selalu sehat, bahagia, panjang umur, dan dikelilingi hal-hal baik.",
   "Terima kasih untuk semua doa, kesabaran, perhatian, dan cinta Mama yang tidak pernah habis.",
   "Dengan penuh cinta,",
-  "Syamsul, Caca, Leman, dan Shazfa. ❤️"
+  "Syamsul❤️"
 ];
 
 const PENUTUP = "Soal yang tadi bercanda kok, Ma. Kita tau, sayangnya Mama ke kita berempat sama besarnya.";
