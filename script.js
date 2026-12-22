@@ -31,45 +31,44 @@ const OMELAN_KADO = [
 // Pertanyaan pemanasan. Format pilihan: ["teks tombol", "reaksi lucu"]
 const PERTANYAAN = [
   {
-    soal: "Apa yang paling Mama butuhkan setelah hari yang melelahkan?",
+    soal: "Jadi, Mama mau apa hari ini?",
     pilihan: [
-      ["Rebahan tanpa ada yang teriak “Maaaa!”", "Dicatat. Rekor terlama sejauh ini: empat menit."],
-      ["Dipijat anak-anak", "Siap! Durasi pijat 45 detik, setelah itu tangan kami tiba-tiba pegal."],
-      ["Teh hangat dan rumah yang hening", "Teh hangat: ada. Rumah hening: stok kosong sejak anak pertama lahir."],
-      ["Semuanya. Sekarang juga.", "Baik, Ma. Pesanan diteruskan ke anak yang paling dekat dengan dapur."]
+      ["Tidur", "Pilihan bijak, gratis pula. Maaf Ma, anakmu belum punya uang wkwk."],
+      ["Nonton drakor", "Siap, tisunya kami siapkan. Tiket ke Koreanya nanti ya. Maaf Ma, anakmu belum punya uang wkwk."],
+      ["Air putih", "Segelas air putih segera datang! Mau yang lebih mahal? Maaf Ma, anakmu belum punya uang wkwk."]
     ]
   },
   {
-    soal: "Siapa yang paling sering membuat rumah ramai?",
+    soal: "Siapa yang paling asik di rumah?",
     pilihan: [
-      ["Caca", "Caca resmi jadi tersangka. Syamsul, seperti biasa, tidak tahu apa-apa."],
-      ["Leman", "Leman dipanggil untuk dimintai keterangan. Syamsul ikut prihatin."],
-      ["Shazfa", "Shazfa diminta tetap tenang. Syamsul siap jadi saksi yang memberatkan."],
-      ["Syamsul", "Maaf, jawaban ini hilang tertiup angin. Kami tulis: kucing tetangga."]
+      ["Syamsul ⭐ (pilihan terbaik)", "BENAR! Seratus buat Mama. Jawabannya murni dari hati, bukan karena ada bintangnya."],
+      ["Caca", "Caca asik juga sih. Tapi coba lihat lagi, ada yang bintangnya nyala, Ma."],
+      ["Leman", "Leman lumayan. Sayangnya kalah tipis dari Syamsul: 2 banding 98."],
+      ["Shazfa", "Shazfa masuk nominasi. Pemenangnya tetap Syamsul, kata Syamsul."]
     ]
   },
   {
-    soal: "Barang hilang. Satu rumah sudah cari dua jam. Begitu Mama yang cari…",
+    soal: "Film apa yang Mama suka?",
     pilihan: [
-      ["Tiga detik ketemu", "Di tempat yang sudah kami cek sepuluh kali. Itu ilmu apa sih, Ma?"],
-      ["Ketemu, plus ceramah 20 menit", "Barangnya kembali. Harga diri kami belum."],
-      ["“Awas ya kalau Mama cari terus ketemu!”", "Kalimat paling menyeramkan se-Indonesia. Dan selalu ketemu."]
+      ["Drakor", "Katanya satu episode saja. Tahu-tahu sudah subuh dan mata Mama bengkak."],
+      ["Jodha Akbar", "Ceritanya sudah hafal, tapi tetap ditonton dan tetap baper. Hormat, Ratu Jodha!"],
+      ["Terserah, yang penting Netflix/Disney+", "Siap, Ma! Passwordnya masih numpang punya orang, jadi jangan berisik ya."]
     ]
   },
   {
-    soal: "Kalau Mama bilang “terserah”, artinya…",
+    soal: "Kalau Mama pusing, artinya…",
     pilihan: [
-      ["Ya terserah, bebas", "Hahaha. Mama lucu. Kami hampir percaya."],
-      ["Tebak, dan jangan sampai salah", "Sudah kami tebak 14 kali. Salah semua."],
-      ["Siap-siap, sebentar lagi ada ceramah", "Kami sudah duduk rapi, Ma. HP juga sudah ditaruh."]
+      ["Nda punya uang", "Wah, sama, Ma. Berarti ini penyakit keturunan."],
+      ["Sakit gigi", "Semua harap tenang. Hari ini ngunyah kerupuk pun dilarang."],
+      ["Habis marah-marah", "Yang dimarahi satu, yang pura-pura sibuk satu rumah."]
     ]
   },
   {
-    soal: "Siapa superhero dalam keluarga?",
+    soal: "Siapa orang paling hebat di dunia?",
     pilihan: [
       ["Mama", "Benar! Dan ini satu-satunya soal yang tidak kami curangi."],
-      ["Mama, tapi pakai daster", "Jubahnya motif bunga. Kekuatannya: masak sambil ngomel sambil angkat jemuran."],
-      ["Siapa lagi kalau bukan Mama", "Betul. Pilihannya memang sengaja kami buat begitu."],
+      ["Mamanya Syamsul, Caca, Leman, dan Shazfa", "Betul! Kuat menghadapi kami berempat setiap hari. Superhero saja belum tentu sanggup."],
+      ["Siapa lagi kalau bukan Mama", "Tepat. Juara dunia, tanpa perlu dihitung ulang."],
       ["Syamsul", "Sabar, Ma. Bagian Syamsul ada di soal berikutnya."]
     ]
   }
