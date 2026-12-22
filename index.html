@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hadiah untuk Mama</title>
+  <meta name="claude:search" content="Website hadiah Hari Ibu yang interaktif: kuis lucu, pemilu anak kesayangan yang hasilnya sudah diatur, lalu amplop, foto keluarga, dan surat untuk Mama. Bergambar bunga-bunga berwajah dengan warna pink pastel dan ungu muda.">
+  <meta name="description" content="Ada yang mau ketemu Mama sebentar. Buka ya, Ma.">
+  <meta property="og:title" content="Untuk Mama ❤️">
+  <meta property="og:description" content="Ada yang mau ketemu Mama sebentar. Buka ya, Ma.">
+  <!-- Supaya halaman pribadi ini tidak muncul di Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffd3e0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💝</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-suasana="ceria">
+
+  <!-- Latar: dua suasana yang saling memudar + bukit taman -->
+  <div class="latar" aria-hidden="true">
+    <div class="latar-romantis"></div>
+    <svg class="bukit" viewBox="0 0 1200 220" preserveAspectRatio="none">
+      <path class="bukit-belakang" d="M0 120 C200 20 380 60 600 110 S1000 30 1200 90 V220 H0Z"/>
+      <path class="bukit-depan" d="M0 170 C260 90 470 190 720 150 S1050 110 1200 160 V220 H0Z"/>
+    </svg>
+  </div>
+  <canvas id="kanvas-latar" aria-hidden="true"></canvas>
+
+  <main>
+
+    <!-- HALAMAN 1: PEMBUKA -->
+    <section class="layar" id="layar-pembuka">
+      <div class="isi tengah">
+        <button class="kado" id="kado" type="button" aria-label="Kotak hadiah. Coba sentuh.">
+          <svg viewBox="0 0 260 250" aria-hidden="true">
+            <ellipse cx="130" cy="236" rx="96" ry="10" fill="#4a2244" opacity=".14"/>
+            <g class="kado-badan">
+              <rect x="38" y="104" width="184" height="130" rx="16" fill="#f58fb0"/>
+              <rect x="112" y="104" width="36" height="130" fill="#fff6d8"/>
+              <g class="kado-muka">
+                <ellipse class="mata" cx="84" cy="160" rx="7" ry="9" fill="#4a2244"/>
+                <ellipse class="mata" cx="176" cy="160" rx="7" ry="9" fill="#4a2244"/>
+                <circle cx="70" cy="180" r="9" fill="#e2527f" opacity=".5"/>
+                <circle cx="190" cy="180" r="9" fill="#e2527f" opacity=".5"/>
+                <path d="M114 176 Q130 194 146 176" fill="none" stroke="#4a2244" stroke-width="6" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g class="kado-tutup">
+              <rect x="26" y="74" width="208" height="40" rx="12" fill="#e2527f"/>
+              <rect x="110" y="74" width="40" height="40" fill="#fff6d8"/>
+              <path d="M130 74 C96 10 34 22 52 56 C62 76 104 76 130 74Z" fill="#fff6d8"/>
+              <path d="M130 74 C164 10 226 22 208 56 C198 76 156 76 130 74Z" fill="#fff6d8"/>
+              <path d="M130 74 C108 42 74 36 72 50 C72 64 106 72 130 74Z M130 74 C152 42 186 36 188 50 C188 64 154 72 130 74Z" fill="#f0c9d6"/>
+              <circle cx="130" cy="72" r="14" fill="#ffc531"/>
+            </g>
+          </svg>
+          <span class="balon" id="kado-balon" role="status"></span>
+        </button>
+
+        <h1 class="judul-besar" tabindex="-1">Hai Mama! ❤️</h1>
+        <p class="teks-besar" id="ketik-pembuka"></p>
+        <button class="tombol" id="tombol-mulai" type="button">Mulai Petualangan</button>
+        <p class="catatan" id="catatan-telat" hidden></p>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: PERTANYAAN INTERAKTIF (isinya dari script.js) -->
+    <section class="layar" id="layar-kuis" hidden>
+      <div class="isi">
+        <div class="kelopak-progres" id="progres" role="img"></div>
+        <div class="kartu-soal" id="kartu-soal">
+          <h2 class="judul" id="soal-teks" tabindex="-1"></h2>
+          <div class="pilihan" id="soal-pilihan"></div>
+          <div class="reaksi" id="soal-reaksi" aria-live="polite" hidden>
+            <p id="reaksi-teks"></p>
+            <button class="tombol" id="tombol-lanjut" type="button">Lanjut</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3 & 4: PEMILU ANAK KESAYANGAN -->
+    <section class="layar" id="layar-pemilu" data-tahap="0" hidden>
+      <header class="kepala-pemilu">
+        <h2 class="judul" id="pemilu-judul" tabindex="-1">Siapa anak kesayangan Mama?</h2>
+        <p id="pemilu-sub" aria-live="polite"></p>
+      </header>
+      <div class="arena" id="arena"></div>
+      <div class="berita" id="berita">
+        <strong>Kilas berita</strong>
+        <div class="berita-jalur"><p id="berita-teks"></p></div>
+      </div>
+    </section>
+
+    <!-- Layar konfirmasi jahil -->
+    <section class="layar" id="layar-yakin" hidden>
+      <div class="isi tengah">
+        <div class="yakin-bunga" id="yakin-bunga" aria-hidden="true"></div>
+        <h2 class="judul" id="yakin-judul" tabindex="-1"></h2>
+        <p class="teks-besar" id="yakin-teks"></p>
+        <div class="deret-tombol">
+          <button class="tombol" id="tombol-coba" type="button">Hmm, coba lagi</button>
+          <button class="tombol tombol-lembut" id="tombol-yakin" type="button">Yakin dong!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penghitungan ulang yang mencurigakan -->
+    <section class="layar" id="layar-hitung" hidden>
+      <div class="isi tengah">
+        <svg class="kotak-suara" viewBox="0 0 220 210" aria-hidden="true">
+          <g class="surat-suara"><rect x="72" y="8" width="76" height="92" rx="6" fill="#fff"/><path d="M110 66 C84 48 92 30 110 42 C128 30 136 48 110 66Z" fill="#e2527f"/></g>
+          <rect x="24" y="84" width="172" height="118" rx="14" fill="#b79be8"/>
+          <rect x="24" y="84" width="172" height="26" rx="13" fill="#9d7ddb"/>
+          <rect x="60" y="92" width="100" height="9" rx="4.5" fill="#4a2244"/>
+          <circle cx="86" cy="146" r="7" fill="#4a2244"/><circle cx="134" cy="146" r="7" fill="#4a2244"/>
+          <path d="M96 168 Q110 160 124 168" fill="none" stroke="#4a2244" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <h2 class="judul" id="hitung-judul" tabindex="-1"></h2>
+        <p class="teks-besar" id="hitung-teks" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Syamsul menang -->
+    <section class="layar" id="layar-menang" hidden>
+      <div class="isi tengah">
+        <div class="menang-bunga" id="menang-bunga" aria-hidden="true"></div>
+        <h2 class="judul-besar" tabindex="-1">Syamsul menang!</h2>
+        <p class="teks-besar" id="menang-teks"></p>
+        <div class="hasil" id="hasil"></div>
+        <button class="tombol" id="tombol-hadiah" type="button">Lanjut ke hadiah Mama</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: AMPLOP -->
+    <section class="layar" id="layar-amplop" hidden>
+      <div class="isi tengah">
+        <div class="amplop" id="amplop" aria-hidden="true">
+          <div class="amplop-belakang"></div>
+          <div class="amplop-surat"><span>Untuk Mama</span></div>
+          <svg class="amplop-depan" viewBox="0 0 300 200"><path d="M0 24 L150 128 L300 24 V188 Q300 200 288 200 H12 Q0 200 0 188Z" fill="#f7a8bf"/><path d="M4 197 L128 104 Q150 90 172 104 L296 197 Q292 200 288 200 H12 Q8 200 4 197Z" fill="#f9bccd"/></svg>
+          <div class="amplop-tutup"><svg viewBox="0 0 300 130"><path d="M10 0 H290 Q300 0 298 10 L164 122 Q150 132 136 122 L2 10 Q0 0 10 0Z" fill="#ee8aa8"/></svg></div>
+          <svg class="amplop-segel" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#c93765"/><path d="M30 45 C8 30 15 14 30 24 C45 14 52 30 30 45Z" fill="#ffd3e0"/></svg>
+        </div>
+        <h2 class="judul amplop-teks" id="ketik-amplop" tabindex="-1"></h2>
+        <button class="tombol" id="tombol-buka" type="button">Buka hadiahnya, Ma</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 6: HADIAH -->
+    <section class="layar" id="layar-hadiah" hidden>
+      <div class="hadiah">
+        <h2 class="judul-besar" tabindex="-1">Selamat Hari Ibu, Mama</h2>
+
+        <!-- A. FOTO. Ganti file di folder assets, keterangan di script.js -->
+        <div class="album">
+          <figure class="polaroid polaroid-kiri">
+            <div class="bingkai" id="bingkai-mama"></div>
+            <figcaption id="keterangan-mama"></figcaption>
+          </figure>
+          <figure class="polaroid polaroid-kanan">
+            <div class="bingkai" id="bingkai-keluarga"></div>
+            <figcaption id="keterangan-keluarga"></figcaption>
+          </figure>
+        </div>
+
+        <!-- B. SURAT. Isinya diedit di script.js bagian SURAT -->
+        <div id="tempat-surat">
+          <article class="surat" id="surat" aria-label="Surat untuk Mama"></article>
+        </div>
+
+        <!-- Penutup: taman dengan empat bunga yang sekarang sama besar -->
+        <div class="taman">
+          <div class="taman-bunga" id="taman-bunga"></div>
+          <p class="teks-besar" id="penutup-teks"></p>
+          <p class="catatan" id="penutup-kecil"></p>
+          <button class="tombol tombol-lembut" id="tombol-ulang" type="button">Ulangi pemilunya</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- C. MUSIK -->
+  <button class="tombol-musik" id="tombol-musik" type="button" aria-pressed="false" aria-label="Putar musik">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="ikon-putar" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/>
+      <path class="ikon-jeda" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>
+    </svg>
+    <span id="musik-label">Musik</span>
+  </button>
+  <audio id="musik" src="assets/musik-mama.mp3" loop preload="auto"></audio>
+
+  <div class="kabar" id="kabar" role="status"></div>
+  <canvas id="kanvas-depan" aria-hidden="true"></canvas>
+
+  <noscript><p style="padding:2rem;text-align:center">Ma, tolong aktifkan JavaScript di browser dulu ya. Atau panggil Syamsul.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
